@@ -50,7 +50,9 @@ PRICE_DECIMALS = int(env("PRICE_DECIMALS", "1"))
 DRY_RUN = env("DRY_RUN", "true").lower() in ("1", "true", "yes")
 # auto = funded first, then challenge; or force "funded" / "challenge".
 ACCOUNT_TYPE = env("ACCOUNT_TYPE", "auto").lower()
-ACCOUNT_ID = os.getenv("ACCOUNT_ID")  # pin an exact account; overrides ACCOUNT_TYPE
+ACCOUNT_ID = os.getenv("ACCOUNT_ID", "").strip()  # pin an exact account
+if ACCOUNT_ID and not ACCOUNT_ID.startswith("urn:"):
+    ACCOUNT_ID = f"urn:prp-account:{ACCOUNT_ID}"  # accept the bare ID too
 ACCOUNT_SOURCES = {
     "funded": "/book-account-issuances",     # real money; requires KYC
     "challenge": "/challenge-attempts",      # paper account during evaluation
