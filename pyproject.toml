@@ -1,0 +1,11 @@
+[project]
+name = "propr-eth-bot"
+version = "0.1.0"
+description = "ETH EMA-crossover bot for Propr"
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    "python-ulid>=2.0",
+    "websockets>=17.4",
+]
